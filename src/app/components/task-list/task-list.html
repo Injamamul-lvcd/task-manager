@@ -1,0 +1,32 @@
+<div class="task-list-container">
+  <app-filter (filterChange)="onFilterChange($event)"></app-filter>
+
+  <ul class="task-list" *ngIf="filteredTasks.length > 0; else noTasks">
+    <app-task-item
+      *ngFor="let task of filteredTasks"
+      [task]="task"
+      (toggle)="toggle($event)"
+      (delete)="delete($event)"
+      (edit)="edit($event)">
+    </app-task-item>
+  </ul>
+
+  <ng-template #noTasks>
+    <div class="no-tasks">
+      <p>No tasks found</p>
+    </div>
+  </ng-template>
+
+  <button
+    class="clear-btn"
+    (click)="clearCompleted()"
+    *ngIf="hasCompletedTasks"
+  >
+    🧹 Clear Completed Tasks
+  </button>
+
+  <p class="task-count">
+    {{ remainingTasksCount }} tasks remaining
+  </p>
+  <h1>{{ searchTerm }}</h1>
+</div>

@@ -1,0 +1,28 @@
+<li class="task-item">
+  <div class="task-content">
+    <input
+      type="checkbox"
+      [checked]="task.completed"
+      (change)="onToggle()"
+      class="task-checkbox"
+    />
+    <span *ngIf="!isEditing" [class.completed]="task.completed" class="task-title">
+      {{ task.title }}
+    </span>
+    <input
+      *ngIf="isEditing"
+      type="text"
+      [(ngModel)]="editTitle"
+      (keyup.enter)="saveEdit()"
+      (keyup.escape)="cancelEdit()"
+      class="edit-input"
+      #editInput
+    />
+  </div>
+  <div class="task-actions">
+    <button *ngIf="!isEditing" (click)="startEdit()" class="edit-btn">✏️</button>
+    <button *ngIf="isEditing" (click)="saveEdit()" class="save-btn">💾</button>
+    <button *ngIf="isEditing" (click)="cancelEdit()" class="cancel-btn">❌</button>
+    <button (click)="onDelete()" class="delete-btn">🗑️</button>
+  </div>
+</li>
